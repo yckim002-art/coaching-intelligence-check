@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>코칭지능 진단 | 나의 코칭 돌아보기</title>
+  <meta name="description" content="21개 자기보고 문항으로 살펴보는 7가지 코칭지능 영역. 문항별, 영역별 점수와 총점을 확인하세요.">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#diagnose" class="brand"><span class="logo">◈</span> 코칭지능 진단</a>
+  <span class="header-note">나를 이해하는 시간</span>
+</header>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow">COACHING INTELLIGENCE</p>
+      <h1>좋은 코칭의 시작,<br><span>나를 돌아보는 시간.</span></h1>
+      <p class="lead">평소 코칭에서의 나의 모습을 떠올려 보세요.<br>21개의 질문으로 일곱 가지 코칭지능을 살펴봅니다.</p>
+      <div class="chips"><span>21개 문항</span><span>7개 영역</span><span>5점 척도</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="art-text">REFLECT<br><b>& GROW.</b><small>성찰에서 성장으로</small></div>
+    </div>
+  </section>
+  <section id="rounds" class="rounds" aria-label="진단 회차 선택"></section>
+  <div class="workspace">
+    <aside>
+      <p class="eyebrow">MY CHECK-IN</p>
+      <h2>진단 진행 상황</h2>
+      <div class="count"><strong id="answered">0</strong><span> / 21 문항</span></div>
+      <progress id="progress" max="21" value="0" aria-label="전체 응답 진행률"></progress>
+      <nav id="domains" aria-label="영역 선택"></nav>
+      <p class="aside-note">정답은 없습니다.<br>지금의 나에게 가장 가까운<br>응답을 선택해 주세요.</p>
+    </aside>
+    <div id="content"></div>
+  </div>
+  <footer>
+    <p>저작권 © 김유천(2025)</p>
+    <p>동국대학교 일반대학원 상담코칭학과</p>
+    김유천 (2025). 코칭학: 이론과 실제. 학지사.<br>
+    응답은 이 브라우저에 자동 저장됩니다. 공용 기기에서는 사용 후 ‘선택 회차 초기화’를 눌러 주세요.
+    <button class="text-button" id="reset" type="button">선택 회차 초기화</button>
+    <p>저장한 회차와 실행 계획은 이 브라우저에만 있고 서버로 전송되지 않습니다. 다른 기기에서는 내보내기·가져오기를 사용하세요.</p>
+    <p id="storage-note" role="status"></p>
+  </footer>
+</main>
+<dialog id="code-dialog" aria-labelledby="code-title">
+  <form method="dialog">
+    <h3 id="code-title">회차 코드</h3>
+    <p class="hint">아래 내용을 복사해 다른 기기의 가져오기 칸에 붙여 넣으세요.</p>
+    <textarea id="code-text" readonly></textarea>
+    <div class="actions">
+      <button type="button" class="secondary" id="code-copy">코드 복사</button>
+      <button type="submit" class="primary">닫기</button>
+    </div>
+    <p id="code-status" class="message" role="status"></p>
+  </form>
+</dialog>
+<noscript><p class="note">이 진단은 자바스크립트가 필요합니다. 브라우저 설정에서 스크립트를 허용해 주세요.</p></noscript>
+<script src="js/logic.js"></script>
+<script src="js/guidance.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
